@@ -9,6 +9,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 
+import com.clinic.recp.doctor.dto.DoctorResponse;
+import com.clinic.recp.doctor.service.DoctorService;
+
 import java.util.List;
 
 @RestController
@@ -17,6 +20,7 @@ import java.util.List;
 public class ServiceController {
 
     private final ServiceCatalogService serviceCatalogService;
+    private final DoctorService doctorService;
 
     @GetMapping
     public List<ServiceResponse> findAll() {
@@ -26,6 +30,11 @@ public class ServiceController {
     @GetMapping("/{id}")
     public ServiceResponse findById(@PathVariable Long id) {
         return serviceCatalogService.findById(id);
+    }
+
+    @GetMapping("/{id}/doctors")
+    public List<DoctorResponse> findDoctors(@PathVariable Long id) {
+        return doctorService.findByService(id);
     }
 
     @PostMapping

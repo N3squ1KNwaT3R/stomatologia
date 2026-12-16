@@ -91,7 +91,7 @@
             "url": "{{auth_url}}/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@clinic.local\",\n  \"password\": \"{{password}}\"\n}",
+              "raw": "{\n  \"email\": \"admin@clinic.com\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -125,7 +125,7 @@
             "url": "{{auth_url}}/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"recp@clinic.local\",\n  \"password\": \"{{password}}\"\n}",
+              "raw": "{\n  \"email\": \"recp@clinic.com\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -159,7 +159,7 @@
             "url": "{{auth_url}}/auth/login",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"doctor1@clinic.local\",\n  \"password\": \"{{password}}\"\n}",
+              "raw": "{\n  \"email\": \"doctor1@clinic.com\",\n  \"password\": \"{{password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -211,7 +211,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.collectionVariables.set('new_staff_email', `doc+${Date.now()}@clinic.local`);"
+                  "pm.collectionVariables.set('new_staff_email', `doc+${Date.now()}@clinic.com`);"
                 ]
               }
             },
@@ -244,7 +244,7 @@
             "url": "{{auth_url}}/auth/staff",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"x@clinic.local\",\n  \"password\": \"password123\",\n  \"first_name\": \"X\",\n  \"last_name\": \"Y\",\n  \"role\": \"DOCTOR\"\n}",
+              "raw": "{\n  \"email\": \"x@clinic.com\",\n  \"password\": \"password123\",\n  \"first_name\": \"X\",\n  \"last_name\": \"Y\",\n  \"role\": \"DOCTOR\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

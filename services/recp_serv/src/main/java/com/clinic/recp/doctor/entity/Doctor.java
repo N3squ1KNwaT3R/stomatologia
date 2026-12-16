@@ -18,6 +18,13 @@ public class Doctor {
     @Column(name = "user_id", nullable = false, unique = true)
     private Long userId;
 
+    // Имя и фамилия живут в users (владелец — auth_serv), здесь только читаем
+    @org.hibernate.annotations.Formula("(select u.first_name from users u where u.id = user_id)")
+    private String firstName;
+
+    @org.hibernate.annotations.Formula("(select u.last_name from users u where u.id = user_id)")
+    private String lastName;
+
     @Column(length = 100)
     private String specialization;
 
@@ -41,6 +48,18 @@ public class Doctor {
 
     public Long getUserId() {
         return userId;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getFullName() {
+        return (firstName == null ? "" : firstName) + " " + (lastName == null ? "" : lastName);
     }
 
     public void setUserId(Long userId) {

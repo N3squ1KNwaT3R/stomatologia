@@ -7,6 +7,8 @@ import java.util.List;
 public record DoctorResponse(
         Long id,
         Long userId,
+        String firstName,
+        String lastName,
         String specialization,
         String room,
         List<ServiceResponse> services

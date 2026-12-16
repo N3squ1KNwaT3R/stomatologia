@@ -9,10 +9,10 @@ from app.models import Role, User
 from app.security import hash_password
 
 STAFF = [
-    ("admin@clinic.local", "Admin", "Clinic", Role.ADMIN),
-    ("recp@clinic.local", "Anna", "Nowak", Role.RECEPTIONIST),
-    ("doctor1@clinic.local", "Jan", "Kowalski", Role.DOCTOR),
-    ("doctor2@clinic.local", "Maria", "Wisniewska", Role.DOCTOR),
+    ("admin@clinic.com", "Admin", "Clinic", Role.ADMIN),
+    ("recp@clinic.com", "Anna", "Nowak", Role.RECEPTIONIST),
+    ("doctor1@clinic.com", "Jan", "Kowalski", Role.DOCTOR),
+    ("doctor2@clinic.com", "Maria", "Wisniewska", Role.DOCTOR),
 ]
 DEV_PASSWORD = "password123"
 

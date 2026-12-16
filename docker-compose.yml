@@ -13,18 +13,21 @@ services:
       interval: 3s
       retries: 20
 
+  # Порядок старта = порядок миграций при FK между сервисами: auth_serv -> recp_serv -> user_serv.
+  # Каждый следующий ждёт healthcheck предыдущего (он зелёный только после применения миграций).
   auth_serv:
     build: ./services/auth_serv
     env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://clinic:clinic@db:5432/clinic
-      RECP_URL: http://recp_serv:8000
+      RECP_URL: http://recp-serv:8000
     ports: ["8001:8000"]
     depends_on: { db: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 3s
+      retries: 30
 
-  # recp_serv — Java (Spring Boot), пишет Лёша.
-  # Внутри контейнера слушать порт 8000 (server.port=8000), Dockerfile в корне папки сервиса.
-  # Пока Java-сервиса нет, поднимать так:  docker compose up db auth_serv user_serv
   recp_serv:
     build: ./services/recp_serv
     env_file: .env
@@ -33,16 +36,42 @@ services:
       SPRING_DATASOURCE_USERNAME: clinic
       SPRING_DATASOURCE_PASSWORD: clinic
     ports: ["8002:8000"]
-    depends_on: { db: { condition: service_healthy } }
+    # Tomcat отвечает 400 на Host с подчёркиванием (recp_serv) -> другие сервисы ходят по алиасу recp-serv
+    networks:
+      default:
+        aliases: [recp-serv]
+    depends_on: { auth_serv: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8000/health"]
+      interval: 5s
+      start_period: 20s
+      retries: 30
 
   user_serv:
     build: ./services/user_serv
     env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://clinic:clinic@db:5432/clinic
-      RECP_URL: http://recp_serv:8000
+      RECP_URL: http://recp-serv:8000
     ports: ["8003:8000"]
-    depends_on: { db: { condition: service_healthy } }
+    depends_on: { recp_serv: { condition: service_healthy } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 3s
+      retries: 30
+
+  # Фронт + прокси /api/auth, /api/recp, /api/user -> один адрес: http://localhost:8080
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/proxy_headers.inc:/etc/nginx/conf.d/proxy_headers.inc:ro
+    depends_on:
+      auth_serv: { condition: service_healthy }
+      recp_serv: { condition: service_healthy }
+      user_serv: { condition: service_healthy }
 
 volumes:
   pgdata:

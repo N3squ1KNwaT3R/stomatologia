@@ -34,6 +34,7 @@ public class PatientController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('RECEPTIONIST', 'ADMIN', 'DOCTOR')")
     public PatientResponse findById(@PathVariable Long id) {
         return patientService.findById(id);
     }

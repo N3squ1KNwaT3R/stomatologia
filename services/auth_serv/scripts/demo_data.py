@@ -31,19 +31,19 @@ SERVICES = [
 
 # email doctor -> (specialization, room, [service names])
 DOCTORS = {
-    "doctor1@clinic.local": ("Stomatolog zachowawczy", "101", [
+    "doctor1@clinic.com": ("Stomatolog zachowawczy", "101", [
         "Konsultacja stomatologiczna", "Wypełnienie kompozytowe", "Leczenie kanałowe", "Higienizacja",
     ]),
-    "doctor2@clinic.local": ("Chirurg stomatologiczny", "102", [
+    "doctor2@clinic.com": ("Chirurg stomatologiczny", "102", [
         "Konsultacja stomatologiczna", "Ekstrakcja zęba", "Wybielanie",
     ]),
 }
 
 # Как в recp_serv: weekday = DayOfWeek % 7 → 0 = воскресенье, 1 = понедельник … 6 = суббота
 WORKING_HOURS = {
-    "doctor1@clinic.local": [(1, "08:00", "16:00"), (2, "08:00", "16:00"), (3, "12:00", "20:00"),
+    "doctor1@clinic.com": [(1, "08:00", "16:00"), (2, "08:00", "16:00"), (3, "12:00", "20:00"),
                              (4, "08:00", "16:00"), (5, "08:00", "14:00")],
-    "doctor2@clinic.local": [(1, "12:00", "20:00"), (2, "12:00", "20:00"), (3, "08:00", "16:00"),
+    "doctor2@clinic.com": [(1, "12:00", "20:00"), (2, "12:00", "20:00"), (3, "08:00", "16:00"),
                              (4, "12:00", "20:00"), (6, "09:00", "13:00")],
 }
 

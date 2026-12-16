@@ -31,6 +31,16 @@ public class DoctorService {
                 .toList();
     }
 
+    public List<DoctorResponse> findByService(Long serviceId) {
+        serviceRepository.findById(serviceId)
+                .orElseThrow(() -> new EntityNotFoundException("Service not found with ID: " + serviceId));
+
+        return doctorRepository.findAllByServiceId(serviceId)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     public DoctorResponse findById(Long id) {
         Doctor doctor = getDoctor(id);
         return toResponse(doctor);
@@ -134,6 +144,8 @@ public class DoctorService {
         return new DoctorResponse(
                 doctor.getId(),
                 doctor.getUserId(),
+                doctor.getFirstName(),
+                doctor.getLastName(),
                 doctor.getSpecialization(),
                 doctor.getRoom(),
                 services

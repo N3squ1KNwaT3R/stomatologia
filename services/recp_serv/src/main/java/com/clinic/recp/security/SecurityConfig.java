@@ -37,6 +37,8 @@ public class SecurityConfig {
                         )
                         .csrfTokenRequestHandler(new SpaCsrfTokenRequestHandler())
                         .ignoringRequestMatchers("/internal/**")
+                        // Bearer-токен браузер сам не подставляет -> CSRF нужен только для cookie
+                        .ignoringRequestMatchers(request -> request.getHeader("Authorization") != null)
                 )
 
                 .sessionManagement(session -> session
@@ -53,7 +55,11 @@ public class SecurityConfig {
                         )
                         .permitAll()
 
-                        .requestMatchers(HttpMethod.GET, "/services").permitAll()
+                        // публичная часть сайта: каталог услуг, врачи, свободные слоты
+                        .requestMatchers(HttpMethod.GET,
+                                "/services", "/services/**",
+                                "/doctors", "/doctors/**",
+                                "/appointments/slots").permitAll()
                         .requestMatchers("/internal/**").hasRole("INTERNAL")
                         .anyRequest().authenticated()
                 )

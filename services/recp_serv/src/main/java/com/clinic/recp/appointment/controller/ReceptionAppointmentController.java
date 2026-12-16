@@ -35,6 +35,7 @@ public class ReceptionAppointmentController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('RECEPTIONIST', 'ADMIN')")
     public List<AppointmentResponse> getAppointments(
             @RequestParam(required = false) Long doctorId,
             @RequestParam(name = "date_from", required = false)
